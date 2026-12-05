@@ -1,8 +1,11 @@
 ---
 
+const baseUrl = import.meta.env.BASE_URL;
+
 interface Project {
   title: string;
-  image: string;
+  image?: string;
+  video?: string;
   link: string;
   preview: string;
   status: string;
@@ -11,21 +14,21 @@ interface Project {
 const projects: Project[] = [
   {
     title: "NX-MCP Server for Siemens NX",
-    image: "https://placehold.co/600x400/1a1a1a/a476ff?text=NX-MCP+Server",
+    video: `${baseUrl}/videos/${encodeURIComponent("NX-MCP (img,text to cad)")}/${encodeURIComponent("spur gear edited.mp4")}`,
     link: "https://github.com/08vv",
     preview: "https://github.com/08vv",
     status: "154 CAD tools across 8 categories • 70% better token efficiency",
   },
   {
     title: "NX-MCP Mesh-to-CAD",
-    image: "https://placehold.co/600x400/1a1a1a/a476ff?text=Mesh-to-CAD+OBJ",
+    video: `${baseUrl}/videos/${encodeURIComponent("NX-MCP obj to cad")}/${encodeURIComponent("Rear-Differential edited.mp4")}`,
     link: "https://github.com/08vv",
     preview: "https://github.com/08vv",
     status: "OBJ-to-CAD pipeline rebuilding a 39-feature parametric model in 4.3 min",
   },
   {
     title: "NX-MCP STEP-to-CAD Agent",
-    image: "https://placehold.co/600x400/1a1a1a/a476ff?text=STEP-to-CAD+Agent",
+    video: `${baseUrl}/videos/${encodeURIComponent("NX-MCP step to cad")}/${encodeURIComponent("Angled Mounting Bracket.mp4")}`,
     link: "https://github.com/08vv",
     preview: "https://github.com/08vv",
     status: "Simplified a test part's feature tree from about 90 features to 7",
@@ -73,11 +76,22 @@ const projects: Project[] = [
               class="block"
             >
               <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                )}
               </div>
               <div class="flex items-center px-3">
                 <div class="flex-grow">

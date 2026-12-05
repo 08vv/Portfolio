@@ -2,6 +2,7 @@
 import LetterGlitch from "../React/LetterGlitch.tsx";
 import LogoWall from "../components/logoWall.astro";
 import ExperienceList from "../React/ExperienceList.tsx";
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home">
@@ -11,20 +12,33 @@ import ExperienceList from "../React/ExperienceList.tsx";
         Hi, I'm Vaishnavi Chaudekar
       </p>
       <div
-        class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
+        class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-6 lg:space-y-0 lg:space-x-8"
       >
-        <h1
-          class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
-        >
-          AI/ML <br /> Developer
-        </h1>
-        <p class="text-md md:text-2xl text-[var(--white-icon)]">
-          Engineering <span class="text-[var(--sec)] shiny-sec"
-            >intelligence</span
-          >. Building what’s next.
-        </p>
-      </div>
-      <div class="flex justify-start gap-2 pt-3 md:pt-6">
+        <div class="space-y-4">
+          <h1
+            class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
+          >
+            AI/ML <br /> Developer
+          </h1>
+          <p class="text-md md:text-2xl text-[var(--white-icon)]">
+            Engineering <span class="text-[var(--sec)] shiny-sec"
+              >intelligence</span
+            >. Building what’s next.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start lg:items-end gap-3">
+          <a
+            href={`${baseUrl}/vaishnavi-chaudekar-resume.pdf`}
+            download="Vaishnavi_Chaudekar_Resume.pdf"
+            class="inline-flex items-center gap-2 text-[var(--white)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] px-5 py-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)] text-sm md:text-base font-medium"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5 text-[var(--sec)]">
+              <path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z"></path>
+            </svg>
+            Download Resume
+          </a>
+          <div class="flex justify-start lg:justify-end gap-2">
         <a
           target="_blank"
           href="https://github.com/08vv"
@@ -77,24 +91,35 @@ import ExperienceList from "../React/ExperienceList.tsx";
             ></path>
           </svg>
         </a>
+        </div>
       </div>
     </div>
+  </div>
 
     <LogoWall />
 
     <section id="about" class="py-12 border-t border-[#ffffff10]">
-      <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">About Me</h2>
-      <div class="space-y-4">
-        <p class="text-xl md:text-2xl text-[var(--white)] font-medium leading-relaxed">
-          I'm a BCA graduate with an 8.63 CGPA and a love for AI/ML. I've completed two internships, in AI/ML software development and data science.
-        </p>
-        <p class="text-md md:text-lg text-[var(--white-icon)] leading-relaxed">
-          I've worked on industry projects, from building an MCP server that connects AI assistants to Siemens NX, to creating data analysis and visualizations. I enjoy turning ideas into practical, working solutions.
-        </p>
+      <h2 class="text-lg text-[var(--sec)] mb-4 shiny-sec">About Me</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <p class="text-xl md:text-2xl text-[var(--white)] font-medium leading-relaxed">
+            I'm a BCA graduate with an 8.63 CGPA and a love for AI/ML. I've completed two internships, in AI/ML software development and data science.
+          </p>
+          <p class="text-md md:text-lg text-[var(--white-icon)] leading-relaxed">
+            I've worked on industry projects, from building an MCP server that connects AI assistants to Siemens NX, to creating data analysis and visualizations. I enjoy turning ideas into practical, working solutions.
+          </p>
+        </div>
+        <div class="flex justify-center lg:justify-end">
+          <img
+            src={`${baseUrl}/my%20photo/my%20photo.jpeg`}
+            alt="Vaishnavi Chaudekar"
+            class="w-64 h-64 md:w-72 md:h-72 object-cover rounded-2xl border border-[var(--white-icon-tr)] shadow-lg"
+          />
+        </div>
       </div>
     </section>
 
-    <div class="flex flex-col lg:flex-row items-center gap-8 border-t border-[#ffffff10] pt-8">
+    <div id="experience" class="flex flex-col lg:flex-row items-center gap-8 border-t border-[#ffffff10] pt-8">
       <ExperienceList client:load />
       <div
         class="flex justify-center md:w-full md:h-[292px] size-[290px] pt-3 md:pt-9 md:ml-16"

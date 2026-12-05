@@ -2,20 +2,24 @@
 const baseUrl = import.meta.env.BASE_URL;
 
 const technologies = [
-  "astro",
-  "vue",
-  "react",
-  "typeScript",
-  "tailwindcss",
-  "next",
-  "nodejs",
-  "HTML5",
-  "CSS3",
-  "javaScript",
-  "git",
-  "supabase",
-  "mysql",
-  "bash",
+  { file: "icons8-python-48.png", label: "Python" },
+  { file: "icons8-programming-48.png", label: "C++" },
+  { file: "icons8-go-48.png", label: "Go" },
+  { file: "icons8-linux-48.png", label: "Linux" },
+  { file: "git.svg", label: "Git" },
+  { file: "mysql.svg", label: "SQL" },
+  { file: "bash.svg", label: "Bash" },
+  { file: "image (1).png", label: "AI / ML" },
+  { file: "image (2).png", label: "TensorFlow" },
+  { file: "image (3).png", label: "PyTorch" },
+  { file: "image (4).png", label: "OpenCV" },
+  { file: "image (5).png", label: "FastAPI" },
+  { file: "image (6).png", label: "Flask" },
+  { file: "image (7).png", label: "PostgreSQL" },
+  { file: "image (8).png", label: "Docker" },
+  { file: "image (9).png", label: "Power BI" },
+  { file: "image (10).png", label: "Tableau" },
+  { file: "image (11).png", label: "Siemens NX" },
 ];
 ---
 
@@ -31,16 +35,16 @@ const technologies = [
           aria-hidden={index >= technologies.length ? "true" : "false"}
         >
           <img
-            src={`${baseUrl}/svg/${tech}.svg`}
-            alt={tech}
-            class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
+            src={`${baseUrl}/svg/${encodeURIComponent(tech.file)}`}
+            alt={tech.label}
+            class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-75"
             width="30"
             height="30"
             loading={index < technologies.length ? "eager" : "lazy"}
             decoding="async"
           />
           <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
-            {tech.charAt(0).toUpperCase() + tech.slice(1)}
+            {tech.label}
           </span>
         </div>
       ))
