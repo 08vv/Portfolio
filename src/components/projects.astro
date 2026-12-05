@@ -79,10 +79,10 @@ const projects: Project[] = [
                 {project.video ? (
                   <video
                     src={project.video}
-                    autoplay
-                    loop
+                    controls
                     muted
                     playsinline
+                    preload="metadata"
                     class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 ) : (
