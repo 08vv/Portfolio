@@ -10,7 +10,7 @@ const ExperienceIcons = {
 };
 
 const ExperienceList = () => {
-  const [openItem, setOpenItem] = useState<string | null>(null);
+  const [openItem, setOpenItem] = useState<string | null>("Software Developer - AI/ML Intern");
 
   const experiences = [
     {
