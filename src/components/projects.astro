@@ -1,58 +1,62 @@
 ---
-
 const baseUrl = import.meta.env.BASE_URL;
 
 interface Project {
   title: string;
-  image?: string;
-  video?: string;
+  image: string;
   link: string;
   preview: string;
   status: string;
+  hasPlayOverlay?: boolean;
+  videoUrl?: string;
 }
 
 const projects: Project[] = [
   {
-    title: "NX-MCP Server for Siemens NX",
-    video: `${baseUrl}/videos/${encodeURIComponent("NX-MCP (img,text to cad)")}/${encodeURIComponent("spur gear edited.mp4")}`,
-    link: "https://github.com/08vv",
-    preview: "https://github.com/08vv",
-    status: "154 CAD tools across 8 categories • 70% better token efficiency",
+    title: "NX-MCP Image-to-CAD",
+    image: `${baseUrl}/videos/${encodeURIComponent("NX-MCP (img,text to cad)")}/thumbnail.jpg`,
+    link: "https://github.com/08vv/nx-mcp",
+    preview: `${baseUrl}/videos/${encodeURIComponent("NX-MCP (img,text to cad)")}/${encodeURIComponent("spur gear edited.mp4")}`,
+    status: "Generates an editable CAD model from a reference image.",
+    hasPlayOverlay: true,
   },
   {
     title: "NX-MCP Mesh-to-CAD",
-    video: `${baseUrl}/videos/${encodeURIComponent("NX-MCP obj to cad")}/${encodeURIComponent("Rear-Differential edited.mp4")}`,
-    link: "https://github.com/08vv",
-    preview: "https://github.com/08vv",
-    status: "OBJ-to-CAD pipeline rebuilding a 39-feature parametric model in 4.3 min",
+    image: `${baseUrl}/videos/${encodeURIComponent("NX-MCP obj to cad")}/thumbnail.jpg`,
+    link: "https://github.com/08vv/nx-mcp-obj",
+    preview: `${baseUrl}/videos/${encodeURIComponent("NX-MCP obj to cad")}/${encodeURIComponent("Rear-Differential edited.mp4")}`,
+    status: "Rebuilds an OBJ mesh into a clean, editable parametric CAD model.",
+    hasPlayOverlay: true,
   },
   {
-    title: "NX-MCP STEP-to-CAD Agent",
-    video: `${baseUrl}/videos/${encodeURIComponent("NX-MCP step to cad")}/${encodeURIComponent("Angled Mounting Bracket.mp4")}`,
-    link: "https://github.com/08vv",
-    preview: "https://github.com/08vv",
-    status: "Simplified a test part's feature tree from about 90 features to 7",
+    title: "NX-MCP STEP-to-CAD",
+    image: `${baseUrl}/videos/${encodeURIComponent("NX-MCP step to cad")}/thumbnail.png`,
+    link: "https://github.com/08vv/nx-mcp-step",
+    preview: `${baseUrl}/videos/${encodeURIComponent("NX-MCP step to cad")}/${encodeURIComponent("Angled Mounting Bracket.mp4")}`,
+    status: "Reconstructs a STEP file as a fully parametric, feature-based model.",
+    hasPlayOverlay: true,
   },
   {
     title: "Skinbiee",
-    image: "https://placehold.co/600x400/1a1a1a/a476ff?text=Skinbiee+AI",
-    link: "https://github.com/08vv",
+    image: `${baseUrl}/videos/Skinbiee/thumbnail.png`,
+    link: "https://github.com/08vv/skinbiee",
     preview: "https://skinbiee.onrender.com/",
-    status: "AI skincare web app classifying 5 skin conditions (~78% accuracy) with ingredient OCR",
+    videoUrl: `${baseUrl}/videos/Skinbiee/${encodeURIComponent("skinbiee video.mp4")}`,
+    status: "AI-powered skincare web application designed to analyze skin conditions and provide personalized skincare recommendations.",
   },
   {
     title: "Seoul Bike Rental Data Analysis",
-    image: "https://placehold.co/600x400/1a1a1a/a476ff?text=Seoul+Bike+Rentals",
+    image: `${baseUrl}/videos/${encodeURIComponent("Seoul Bike Rental Data Analysis Report screenshot")}/thumbnail.jpg`,
     link: "https://github.com/08vv/Seoul-Bike-Rental-Data-Analysis-Report",
     preview: "https://github.com/08vv/Seoul-Bike-Rental-Data-Analysis-Report",
-    status: "Power BI Dashboard • Analysis of ~6M rentals",
+    status: "An interactive Power BI report built to explore bike rental demand in Seoul, focusing on seasons, hourly trends, weather and holidays.",
   },
   {
     title: "Sales Performance & Profit Trends",
-    image: "https://placehold.co/600x400/1a1a1a/a476ff?text=Sales+Dashboard",
+    image: `${baseUrl}/videos/${encodeURIComponent("Analysis of Sales Performance and Profit Trends dashboard")}/thumbnail.png`,
     link: "https://github.com/08vv/Analysis-of-Sales-Performance-and-Profit-Trends-dashboard",
     preview: "https://github.com/08vv/Analysis-of-Sales-Performance-and-Profit-Trends-dashboard",
-    status: "Power BI Dashboard • Sales and profit comparison",
+    status: "A Power BI report built to explore sales and profit by sales rep, shift, price and weekday.",
   },
 ];
 ---
@@ -75,65 +79,62 @@ const projects: Project[] = [
               rel="noopener noreferrer"
               class="block"
             >
-              <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
-                {project.video ? (
-                  <video
-                    src={project.video}
-                    controls
-                    muted
-                    playsinline
-                    preload="metadata"
-                    class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                ) : (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+              <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                {project.hasPlayOverlay && (
+                  <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors duration-300">
+                    <div class="size-14 rounded-full bg-black/70 border border-white/20 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-7 ml-0.5">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
                 )}
               </div>
-              <div class="flex items-center px-3">
-                <div class="flex-grow">
-                  <h4 class="text-2xl font-semibold">{project.title}</h4>
-                  <span class="py-1 text-sm text-[var(--white-icon)]">
-                    {project.status}
-                  </span>
-                </div>
-                <div class="flex gap-2 ml-auto">
-                  <a
-                    target="_blank"
-                    href={project.link}
-                    aria-label="GitHub"
-                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      class="size-7"
-                    >
-                      <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
-                    </svg>
-                  </a>
-                  <a
-                    target="_blank"
-                    href={project.preview}
-                    aria-label="Preview"
-                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      class="size-7"
-                    >
-                      <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
             </a>
+            <div class="flex items-start px-3 gap-4">
+              <div class="flex-grow">
+                <h4 class="text-2xl font-semibold">{project.title}</h4>
+                <p class="py-1 text-sm text-[var(--white-icon)]">
+                  {project.status}
+                </p>
+              </div>
+              <div class="flex gap-2 ml-auto flex-shrink-0">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={project.link}
+                  aria-label="GitHub"
+                  class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="size-7"
+                  >
+                    <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
+                  </svg>
+                </a>
+                {project.videoUrl && (
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={project.videoUrl}
+                    aria-label="Watch Video"
+                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-7">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         ))
       }
