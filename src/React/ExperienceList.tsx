@@ -10,23 +10,29 @@ const ExperienceIcons = {
 };
 
 const ExperienceList = () => {
-  const [openItem, setOpenItem] = useState<string | null>("Software Developer - AI/ML Intern");
+  const [openItem, setOpenItem] = useState<string | null>(null);
 
   const experiences = [
     {
       role: "Software Developer - AI/ML Intern",
-      company: "Sun Fibo Technology Pvt. Ltd., Pune (May 2026 - Nov 2026)",
+      company: "Sun Fibo Technology Pvt. Ltd.",
+      timeline: "May 2026 - Nov 2026",
+      location: "Pune",
       bullets: [
-        "Built a Python MCP server with 154 CAD tools, linking AI assistants to Siemens NX",
-        "Engineered 4 AI-in-CAD pipelines: Text, Image, OBJ and STEP to CAD",
+        "Designed and built an MCP server for Siemens NX from scratch, with 154 parametric CAD tools across 8 categories, letting AI assistants drive CAD through natural language",
+        "Engineered 4 AI-in-CAD pipelines (Text, Image, OBJ and STEP to CAD) plus a DAG-based spec engine for reproducible, dependency-aware model generation",
+        "Cut prompt token usage by ~70% with a dynamic tool router, and validated everything with 282 mock unit tests (100% pass rate) without a live NX license",
       ],
     },
     {
       role: "Data Science Intern",
-      company: "CGPI Software Pvt. Ltd., Pune (Feb 2026 - May 2026)",
+      company: "CGPI Software Pvt. Ltd.",
+      timeline: "Feb 2026 - May 2026",
+      location: "Pune",
       bullets: [
-        "Visualized data using Python, Matplotlib, Power BI, Tableau and Excel",
-        "Contributed to data analysis, preprocessing and visualization",
+        "Performed end-to-end data analysis, from raw data collection to actionable insight, using Python and statistical techniques",
+        "Executed data cleaning, preprocessing and feature preparation to improve dataset quality and reliability, while organizing and interpreting datasets for deeper insights",
+        "Built interactive dashboards and visualizations in Matplotlib, Power BI, Tableau and Excel, collaborating with team members on project workflows to communicate trends clearly",
       ],
     },
   ];
@@ -45,24 +51,32 @@ const ExperienceList = () => {
           <li key={exp.role} className="w-full">
             <div
               onClick={() => toggleItem(exp.role)}
-              className="md:w-[420px] w-full bg-[#1414149c] rounded-2xl text-left hover:bg-opacity-80 transition-all border border-[var(--white-icon-tr)] cursor-pointer overflow-hidden"
+              className="md:w-[480px] w-full bg-[#1414149c] rounded-2xl text-left hover:bg-opacity-80 transition-all border border-[var(--white-icon-tr)] cursor-pointer overflow-hidden"
             >
-              <div className="flex items-center gap-3 p-4">
-                {ExperienceIcons[exp.role as keyof typeof ExperienceIcons]}
-                <div className="flex items-center gap-2 flex-grow justify-between min-w-0">
-                  <div className="min-w-0 overflow-hidden">
-                    <span className="block truncate text-[var(--white)] text-lg font-medium">
+              <div className="flex items-start gap-3 p-5">
+                <div className="pt-1">
+                  {ExperienceIcons[exp.role as keyof typeof ExperienceIcons]}
+                </div>
+                <div className="flex items-start gap-2 flex-grow justify-between min-w-0">
+                  <div className="min-w-0 space-y-0.5">
+                    <span className="block text-[var(--white)] text-lg font-medium leading-snug">
                       {exp.role}
                     </span>
-                    <span className="block truncate text-[var(--white-icon)] text-xs">
+                    <span className="block text-[var(--white-icon)] text-sm">
                       {exp.company}
+                    </span>
+                    <span className="block text-[var(--white-icon)] text-xs opacity-80">
+                      {exp.timeline}
+                    </span>
+                    <span className="block text-[var(--white-icon)] text-xs opacity-80">
+                      {exp.location}
                     </span>
                   </div>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className={`w-6 h-6 text-[var(--white)] transform transition-transform flex-shrink-0 ${
+                    className={`w-6 h-6 text-[var(--white)] transform transition-transform flex-shrink-0 mt-1 ${
                       openItem === exp.role ? "rotate-180" : ""
                     }`}
                   >
@@ -72,13 +86,13 @@ const ExperienceList = () => {
               </div>
 
               <div
-                className={`transition-all duration-300 px-4 ${
+                className={`transition-all duration-300 px-5 ${
                   openItem === exp.role
-                    ? "max-h-[500px] pb-4 opacity-100"
+                    ? "max-h-[800px] pb-5 opacity-100"
                     : "max-h-0 opacity-0"
                 }`}
               >
-                <ul className="space-y-2 text-[var(--white-icon)] text-sm">
+                <ul className="space-y-2.5 text-[var(--white-icon)] text-sm leading-relaxed">
                   {exp.bullets.map((bullet, index) => (
                     <div key={index} className="flex items-start">
                       <span className="pl-1">•</span>
