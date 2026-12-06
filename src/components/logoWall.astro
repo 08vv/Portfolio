@@ -1,16 +1,15 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
-
 const baseUrl = import.meta.env.BASE_URL;
-const svgDir = path.join(process.cwd(), "public", "svg");
-const technologies = fs
-  .readdirSync(svgDir)
-  .filter((file) => /\.(svg|png|jpe?g|webp)$/i.test(file))
-  .map((file) => ({
+const svgFiles = Object.keys(
+  import.meta.glob("/public/svg/*.{svg,png,jpg,jpeg,webp}")
+);
+const technologies = svgFiles.map((filePath) => {
+  const file = filePath.split("/").pop() || "";
+  return {
     file,
     label: file.replace(/\.[^/.]+$/, ""),
-  }));
+  };
+});
 ---
 
 <div class="relative overflow-x-hidden py-8">
