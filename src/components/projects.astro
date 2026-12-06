@@ -9,6 +9,7 @@ interface Project {
   status: string;
   hasPlayOverlay?: boolean;
   videoUrl?: string;
+  isLogo?: boolean;
 }
 
 const projects: Project[] = [
@@ -43,6 +44,7 @@ const projects: Project[] = [
     preview: "https://skinbiee.onrender.com/",
     videoUrl: `${baseUrl}/videos/Skinbiee/${encodeURIComponent("skinbiee video.mp4")}`,
     status: "AI-powered skincare web application designed to analyze skin conditions and provide personalized skincare recommendations.",
+    isLogo: true,
   },
   {
     title: "Seoul Bike Rental Data Analysis",
@@ -83,7 +85,9 @@ const projects: Project[] = [
                 <img
                   src={project.image}
                   alt={project.title}
-                  class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
+                  class={`w-full h-48 md:h-72 group-hover:scale-105 transition-transform duration-300 ${
+                    project.isLogo ? "object-contain bg-[#1414149c] p-4" : "object-cover"
+                  }`}
                 />
                 {project.hasPlayOverlay && (
                   <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors duration-300">
