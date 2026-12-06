@@ -8,15 +8,15 @@ const baseUrl = import.meta.env.BASE_URL;
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home">
   <div class="max-w-5xl mx-auto">
     <div class="min-h-screen flex flex-col justify-center pt-32 md:pt-36 pb-12 space-y-12 md:space-y-16">
-      <div class="text-left space-y-6">
+      <div class="text-center flex flex-col items-center space-y-6">
         <p class="text-sm md:text-base text-[var(--white-icon)] shiny-white">
           Hi, I'm Vaishnavi Chaudekar
         </p>
-        <div class="space-y-5">
+        <div class="space-y-5 flex flex-col items-center">
           <h1
             class="text-[var(--white)] text-4xl md:text-5xl font-medium text-pretty leading-none"
           >
-            AI/ML <br /> Developer
+            AI/ML <br class="sm:hidden" /> Developer
           </h1>
           <p class="text-base md:text-xl text-[var(--white-icon)]">
             Engineering <span class="text-[var(--sec)] shiny-sec"
@@ -24,7 +24,7 @@ const baseUrl = import.meta.env.BASE_URL;
             >. Building what’s next.
           </p>
 
-          <div class="flex flex-col items-start gap-5 pt-3 w-fit">
+          <div class="flex flex-col items-center gap-5 pt-3 w-fit mx-auto">
             <a
               href={`${baseUrl}/vaishnavi-chaudekar-resume.pdf`}
               download="Vaishnavi_Chaudekar_Resume.pdf"
@@ -35,7 +35,7 @@ const baseUrl = import.meta.env.BASE_URL;
               </svg>
               Download Resume
             </a>
-            <div class="flex justify-start gap-3">
+            <div class="flex justify-center gap-3">
         <a
           target="_blank"
           href="https://github.com/08vv"
