@@ -167,28 +167,34 @@ const navItems: NavItem[] = [
   });
 
   document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
+    const sections = Array.from(document.querySelectorAll("section[id]"));
     const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { rootMargin: "-40% 0px -40% 0px", threshold: 0 };
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
+    function setActiveSection() {
+      const triggerY = window.innerHeight * 0.4;
+      let currentId = "home";
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom > triggerY) {
+          currentId = section.getAttribute("id") || currentId;
         }
-      });
-    };
+      }
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
+      if (window.scrollY < 100) {
+        currentId = "home";
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === `#${currentId}`
+        );
+      });
+    }
+
+    setActiveSection();
+    window.addEventListener("scroll", setActiveSection, { passive: true });
   });
 </script>
 
