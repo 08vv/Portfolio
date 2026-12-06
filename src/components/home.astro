@@ -188,30 +188,14 @@ const baseUrl = import.meta.env.BASE_URL;
             </div>
           </div>
 
-          <div class="pt-4 border-t border-[#ffffff10] space-y-2">
-            <p class="text-sm text-[var(--sec)] font-medium">Achievements</p>
-            <ul class="space-y-1.5 text-sm text-[var(--white-icon)]">
-              <li class="flex items-start gap-2">
-                <span>•</span>
-                <span>First Prize, Intercollegiate Semiconductor Presentation Competition, Pune.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span>•</span>
-                <span>Third Position (National Level), Quantum Computing Presentation Competition.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span>•</span>
-                <span>Merit scholarships, including Indigo, Tata scholarship and PMC.</span>
-              </li>
-            </ul>
-          </div>
+          <div class="pt-4 border-t border-[#ffffff10] space-y-2 hidden"></div>
         </div>
 
         <div class="flex justify-center lg:justify-end">
           <img
             src={`${baseUrl}/skills/${encodeURIComponent("mei mei on laptop.png")}`}
             alt="Skills"
-            class="w-full max-w-[380px] md:max-w-[460px] h-auto object-contain rounded-2xl border border-[var(--white-icon-tr)] shadow-lg"
+            class="w-full max-w-[340px] md:max-w-[400px] h-auto object-contain rounded-2xl border border-[var(--white-icon-tr)] shadow-lg"
           />
         </div>
       </div>
